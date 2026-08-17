@@ -1,0 +1,29 @@
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <!-- Enlazamos tu mapa base y tu demanda vehicular -->
+        <net-file value="DanielAlcides.net.xml"/>
+        <route-files value="DanielAlcides.rou.xml"/>
+    </input>
+
+    <output>
+        <!-- Genera un reporte final consolidado por cada vehículo que termina su viaje -->
+        <tripinfo-output value="tripinfo_emisiones.xml"/>
+    </output>
+
+    <processing>
+        <!-- Activamos el modelo de subcarril para el comportamiento realista de las motos (MOT) -->
+        <lateral-resolution value="1.0" />
+    </processing>
+
+    <emissions>
+        <!-- OBLIGATORIO: Fuerza a SUMO a calcular emisiones HBEFA para el 100% de los vehículos -->
+        <device.emissions.probability value="1"/>
+    </emissions>
+
+    <report>
+        <!-- Mantiene la consola limpia y acelera la simulación -->
+        <no-step-log value="true"/>
+    </report>
+
+</configuration>

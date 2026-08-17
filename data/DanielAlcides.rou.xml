@@ -1,0 +1,185 @@
+<routes>
+
+    <!-- ========================================================================================= -->
+    <!--                       DISTRIBUCIÓN HBEFA (FLOTA MIXTA HBEFA4 / HBEFA3)                    -->
+    <!-- METODOLOGÍA: Se utiliza el motor HBEFA4 para la flota moderna (Euro 1 en adelante)  -->
+    <!-- por su alta precisión termodinámica. Se integra HBEFA3 exclusivamente para vehículos      -->
+    <!-- Pre-Euro (sin catalizador) y perfiles no europeos (ej. buses pesados a gasolina), para    -->
+    <!-- no subestimar las emisiones de la flota antigua del parque automotor de Arequipa.         -->
+    <!-- ========================================================================================= -->
+
+    <vTypeDistribution id="dist_AUT">
+        <!-- HBEFA4: Autos particulares modernos a diésel -->
+        <vType id="AUT_0" emissionClass="HBEFA4/PC_diesel_Euro-1" probability="0.0051" vClass="passenger"/>
+        <vType id="AUT_1" emissionClass="HBEFA4/PC_diesel_Euro-2" probability="0.0017" vClass="passenger"/>
+        <vType id="AUT_2" emissionClass="HBEFA4/PC_diesel_Euro-3" probability="0.0126" vClass="passenger"/>
+        <vType id="AUT_3" emissionClass="HBEFA4/PC_diesel_Euro-4" probability="0.0058" vClass="passenger"/>
+        
+        <!-- PRE-EURO DIÉSEL: Se rescata la clase PC_D_EU0 de HBEFA3. HBEFA4 asume por defecto que 
+             todo auto tiene tecnologías limpias, lo cual subestimaría la contaminación de los vehículos anteriores a 1992. -->
+        <vType id="AUT_4" emissionClass="HBEFA3/PC_D_EU0" probability="0.0275" vClass="passenger"/>
+        
+        <vType id="AUT_5" emissionClass="HBEFA4/PC_BEV" probability="0.0005" vClass="passenger"/>
+        
+        <!-- HBEFA4: Autos particulares modernos a gasolina -->
+        <vType id="AUT_6" emissionClass="HBEFA4/PC_petrol_Euro-1" probability="0.0324" vClass="passenger"/>
+        <vType id="AUT_7" emissionClass="HBEFA4/PC_petrol_Euro-2" probability="0.0322" vClass="passenger"/>
+        <vType id="AUT_8" emissionClass="HBEFA4/PC_petrol_Euro-3" probability="0.3420" vClass="passenger"/>
+        <vType id="AUT_9" emissionClass="HBEFA4/PC_petrol_Euro-4" probability="0.3674" vClass="passenger"/>
+        
+        <!-- PRE-EURO GASOLINA: Representa a los autos sin convertidor catalítico mediante HBEFA3 (PC_G_EU0) -->
+        <vType id="AUT_10" emissionClass="HBEFA3/PC_G_EU0" probability="0.1729" vClass="passenger"/>
+    </vTypeDistribution>
+
+    <vTypeDistribution id="dist_TAX">
+        <vType id="TAX_0" emissionClass="HBEFA4/PC_diesel_Euro-1" probability="0.0102" vClass="taxi"/>
+        <vType id="TAX_1" emissionClass="HBEFA4/PC_diesel_Euro-2" probability="0.0043" vClass="taxi"/>
+        <vType id="TAX_2" emissionClass="HBEFA4/PC_diesel_Euro-3" probability="0.0034" vClass="taxi"/>
+        <!-- PRE-EURO DIÉSEL TAXI (HBEFA3) -->
+        <vType id="TAX_3" emissionClass="HBEFA3/PC_D_EU0" probability="0.0123" vClass="taxi"/>
+        
+        <vType id="TAX_4" emissionClass="HBEFA4/PC_petrol_Euro-1" probability="0.0313" vClass="taxi"/>
+        <vType id="TAX_5" emissionClass="HBEFA4/PC_petrol_Euro-2" probability="0.0439" vClass="taxi"/>
+        <vType id="TAX_6" emissionClass="HBEFA4/PC_petrol_Euro-3" probability="0.4681" vClass="taxi"/>
+        <vType id="TAX_7" emissionClass="HBEFA4/PC_petrol_Euro-4" probability="0.1864" vClass="taxi"/>
+        <!-- PRE-EURO GASOLINA TAXI (HBEFA3) -->
+        <vType id="TAX_8" emissionClass="HBEFA3/PC_G_EU0" probability="0.2402" vClass="taxi"/>
+    </vTypeDistribution>
+
+    <vTypeDistribution id="dist_MIN">
+        <!-- CUSTERS/MINIBUSES MODERNOS: Se usa HBEFA4 (UBus_Midi_le15t) que corresponde a buses medianos 
+             de menos de 15 toneladas. HBEFA4 asume matemáticamente que todos son a diésel. -->
+        <vType id="MIN_32" emissionClass="HBEFA4/UBus_Midi_le15t_Euro-I" probability="0.0022" vClass="bus" length="7.0" width="2.1"/>
+        <vType id="MIN_33" emissionClass="HBEFA4/UBus_Midi_le15t_Euro-II" probability="0.0085" vClass="bus" length="7.0" width="2.1"/>
+        <vType id="MIN_34" emissionClass="HBEFA4/UBus_Midi_le15t_Euro-III" probability="0.4723" vClass="bus" length="7.0" width="2.1"/>
+        <vType id="MIN_35" emissionClass="HBEFA4/UBus_Midi_le15t_Euro-IV_EGR" probability="0.4475" vClass="bus" length="7.0" width="2.1"/>
+        
+        <!-- PRE-EURO DIÉSEL MINIBÚS: Se asigna la categoría de motor pesado (HDV) de HBEFA3. -->
+        <vType id="MIN_36" emissionClass="HBEFA3/HDV_D_EU0" probability="0.0587" vClass="bus" length="7.0" width="2.1"/>
+        
+        <!-- MINIBÚS ELÉCTRICO -->
+        <vType id="MIN_37" emissionClass="HBEFA4/UBus_Electric_Midi_lt15t" probability="0.0002" vClass="bus" length="7.0" width="2.1"/>
+
+        <!-- CUSTERS A GASOLINA/GLP -->
+        <vType id="MIN_38" emissionClass="HBEFA3/HDV_G" probability="0.0009" vClass="bus" length="7.0" width="2.1"/>
+        <vType id="MIN_39" emissionClass="HBEFA3/HDV_G" probability="0.0001" vClass="bus" length="7.0" width="2.1"/>
+        <vType id="MIN_40" emissionClass="HBEFA3/HDV_G" probability="0.0050" vClass="bus" length="7.0" width="2.1"/>
+        <vType id="MIN_41" emissionClass="HBEFA3/HDV_G" probability="0.0029" vClass="bus" length="7.0" width="2.1"/>
+        <vType id="MIN_42" emissionClass="HBEFA3/HDV_G" probability="0.0018" vClass="bus" length="7.0" width="2.1"/>
+    </vTypeDistribution>
+
+    <vTypeDistribution id="dist_VAN">
+        <!-- MINIVANES (LCV N1-III): Se modelan como vehículos comerciales ligeros grandes (HBEFA4). -->
+        <vType id="VAN_80" emissionClass="HBEFA4/LCV_diesel_N1-III_Euro-1" probability="0.0173" vClass="passenger"/>
+        <vType id="VAN_81" emissionClass="HBEFA4/LCV_diesel_N1-III_Euro-2" probability="0.0145" vClass="passenger"/>
+        <vType id="VAN_82" emissionClass="HBEFA4/LCV_diesel_N1-III_Euro-3" probability="0.0324" vClass="passenger"/>
+        <vType id="VAN_83" emissionClass="HBEFA4/LCV_diesel_N1-III_Euro-4" probability="0.0114" vClass="passenger"/>
+        <!-- PRE-EURO MINIVÁN DIÉSEL (HBEFA3 LDV) -->
+        <vType id="VAN_84" emissionClass="HBEFA3/LDV_D_EU0" probability="0.0521" vClass="passenger"/>
+        
+        <vType id="VAN_85" emissionClass="HBEFA4/LCV_BEV_N1-IIII" probability="0.0013" vClass="passenger"/>
+        
+        <vType id="VAN_86" emissionClass="HBEFA4/LCV_petrol_N1-III_Euro-1" probability="0.0218" vClass="passenger"/>
+        <vType id="VAN_87" emissionClass="HBEFA4/LCV_petrol_N1-III_Euro-2" probability="0.0472" vClass="passenger"/>
+        <vType id="VAN_88" emissionClass="HBEFA4/LCV_petrol_N1-III_Euro-3" probability="0.2829" vClass="passenger"/>
+        <vType id="VAN_89" emissionClass="HBEFA4/LCV_petrol_N1-III_Euro-4" probability="0.4923" vClass="passenger"/>
+        <!-- PRE-EURO MINIVÁN GASOLINA (HBEFA3 LDV) -->
+        <vType id="VAN_90" emissionClass="HBEFA3/LDV_G_EU0" probability="0.0268" vClass="passenger"/>
+    </vTypeDistribution>
+
+    <vTypeDistribution id="dist_MOT">
+        <!-- MOTOCICLETAS: El modelo HBEFA exige especificar la cilindrada exacta (CC) y si el motor 
+             es de 2 o 4 tiempos (ej. HBEFA4/Motorcycle_4S_EE). Ante la variabilidad de la flota de Arequipa, 
+             se omite la etiqueta explícita. Esto permite que el motor estocástico de SUMO asigne 
+             automáticamente el perfil de emisiones de moto por defecto, garantizando estabilidad en la simulación. -->
+        <vType id="MOT" vClass="motorcycle" probability="1.00"/>
+    </vTypeDistribution>
+
+    <vTypeDistribution id="dist_PIC">
+        <!-- PICK-UPS (LCV N1-II): Se modelan como vehículos comerciales ligeros medianos (HBEFA4). -->
+        <vType id="PIC_50" emissionClass="HBEFA4/LCV_diesel_N1-II_Euro-1" probability="0.0060" vClass="delivery"/>
+        <vType id="PIC_51" emissionClass="HBEFA4/LCV_diesel_N1-II_Euro-2" probability="0.0084" vClass="delivery"/>
+        <vType id="PIC_52" emissionClass="HBEFA4/LCV_diesel_N1-II_Euro-3" probability="0.2519" vClass="delivery"/>
+        <vType id="PIC_53" emissionClass="HBEFA4/LCV_diesel_N1-II_Euro-4" probability="0.4589" vClass="delivery"/>
+        <!-- PRE-EURO PICK-UP DIÉSEL (HBEFA3 LDV) -->
+        <vType id="PIC_54" emissionClass="HBEFA3/LDV_D_EU0" probability="0.0390" vClass="delivery"/>
+        
+        <vType id="PIC_56" emissionClass="HBEFA4/LCV_petrol_N1-II_Euro-1" probability="0.0070" vClass="delivery"/>
+        <vType id="PIC_57" emissionClass="HBEFA4/LCV_petrol_N1-II_Euro-2" probability="0.0057" vClass="delivery"/>
+        <vType id="PIC_58" emissionClass="HBEFA4/LCV_petrol_N1-II_Euro-3" probability="0.0454" vClass="delivery"/>
+        <vType id="PIC_59" emissionClass="HBEFA4/LCV_petrol_N1-II_Euro-4" probability="0.0479" vClass="delivery"/>
+        <!-- PRE-EURO PICK-UP GASOLINA (HBEFA3 LDV) -->
+        <vType id="PIC_60" emissionClass="HBEFA3/LDV_G_EU0" probability="0.1298" vClass="delivery"/>
+    </vTypeDistribution>
+
+    <vTypeDistribution id="dist_CAM">
+        <!-- CAMIONES PESADOS (HDV): Se emplea exclusivamente la base HBEFA3. La razón metodológica 
+             radica en los combustibles: la versión HBEFA4 del simulador restringe los vehículos 
+             pesados (HGV) a tecnologías de gas natural (LNG y CNG), omitiendo perfiles directos para Diésel 
+             y Gasolina. HBEFA3 cuenta con las clasificaciones exactas (HDV_D y HDV_G), permitiendo modelar 
+             la combustión pesada convencional de la ciudad sin distorsionar el inventario de emisiones. -->
+        <vType id="CAM_11" emissionClass="HBEFA3/HDV_D_EU1" probability="0.0057" vClass="truck"/>
+        <vType id="CAM_12" emissionClass="HBEFA3/HDV_D_EU2" probability="0.0171" vClass="truck"/>
+        <vType id="CAM_13" emissionClass="HBEFA3/HDV_D_EU3" probability="0.3058" vClass="truck"/>
+        <vType id="CAM_14" emissionClass="HBEFA3/HDV_D_EU4" probability="0.2965" vClass="truck"/>
+        <vType id="CAM_15" emissionClass="HBEFA3/HDV_D_EU0" probability="0.1717" vClass="truck"/> 
+        
+        <!-- CAMIONES A GASOLINA: Mapeo al perfil general de motor pesado a gasolina de HBEFA3 -->
+        <vType id="CAM_17" emissionClass="HBEFA3/HDV_G" probability="0.0094" vClass="truck"/>
+        <vType id="CAM_18" emissionClass="HBEFA3/HDV_G" probability="0.0081" vClass="truck"/>
+        <vType id="CAM_19" emissionClass="HBEFA3/HDV_G" probability="0.0392" vClass="truck"/>
+        <vType id="CAM_20" emissionClass="HBEFA3/HDV_G" probability="0.0475" vClass="truck"/>
+        <vType id="CAM_21" emissionClass="HBEFA3/HDV_G" probability="0.0990" vClass="truck"/>
+    </vTypeDistribution>
+
+    <!-- ================= DEFINICION DE RUTAS ================= -->
+    <route id="ruta_E1" edges="E1A E1B E1D E1E E1F" color="yellow"/>
+    <route id="ruta_E2" edges="E2A E2B E2C" color="green"/>
+    <route id="ruta_E3" edges="E3C E3B E3A" color="cyan"/>
+    <route id="ruta_E4" edges="E4C E4B E4A" color="magenta"/>
+
+    <!-- ================= FLUJOS VEHICULARES (1 HORA PUNTA = 3600s) ================= -->
+    <!-- IN-R: Eje 1 (Extremo Derecho - Junto al Hospital) -->
+    <flow id="E1_AUT" type="dist_AUT" route="ruta_E1" begin="0" end="3600" number="149" departLane="best" departPos="last"/>
+    <flow id="E1_TAX" type="dist_TAX" route="ruta_E1" begin="0" end="3600" number="284" departLane="best" departPos="last"/>
+    <flow id="E1_MIN" type="dist_MIN" route="ruta_E1" begin="0" end="3600" number="269" departLane="best" departPos="last">
+        <!-- Parada probabilística: Evita el atasco infinito permitiendo rebases -->
+        <stop lane="E1D_1" startPos="70.00" endPos="90.00" duration="15.00" probability="0.85"/>
+    </flow>
+    <flow id="E1_VAN" type="dist_VAN" route="ruta_E1" begin="0" end="3600" number="13" departLane="best" departPos="last"/>
+    <flow id="E1_MOT" type="dist_MOT" route="ruta_E1" begin="0" end="3600" number="17" departLane="best" departPos="last"/>
+    <flow id="E1_PIC" type="dist_PIC" route="ruta_E1" begin="0" end="3600" number="8" departLane="best" departPos="last"/>
+    <flow id="E1_CAM" type="dist_CAM" route="ruta_E1" begin="0" end="3600" number="3" departLane="best" departPos="last"/>
+
+    <!-- IN-R: Eje 2 (Central Derecho - Vía Rápida) -->
+    <flow id="E2_AUT" type="dist_AUT" route="ruta_E2" begin="0" end="3600" number="597" departLane="best" departPos="last"/>
+    <flow id="E2_MIN" type="dist_MIN" route="ruta_E2" begin="0" end="3600" number="15" departLane="best" departPos="last">
+        <stop lane="E2B_0" startPos="80.00" endPos="100.00" duration="15.00" probability="0.85"/>
+    </flow>
+    <flow id="E2_VAN" type="dist_VAN" route="ruta_E2" begin="0" end="3600" number="53" departLane="best" departPos="last"/>
+    <flow id="E2_MOT" type="dist_MOT" route="ruta_E2" begin="0" end="3600" number="68" departLane="best" departPos="last"/>
+    <flow id="E2_PIC" type="dist_PIC" route="ruta_E2" begin="0" end="3600" number="33" departLane="best" departPos="last"/>
+    <flow id="E2_CAM" type="dist_CAM" route="ruta_E2" begin="0" end="3600" number="13" departLane="best" departPos="last"/>
+
+    <!-- OUT-L: Eje 3 (Central Izquierdo - Vía Rápida) -->
+    <flow id="E3_AUT" type="dist_AUT" route="ruta_E3" begin="0" end="3600" number="431" departLane="best" departPos="last"/>
+    <flow id="E3_MIN" type="dist_MIN" route="ruta_E3" begin="0" end="3600" number="15" departLane="best" departPos="last">
+        <stop lane="E3B_0" startPos="80.00" endPos="100.00" duration="15.00" probability="0.85"/>
+    </flow>
+    <flow id="E3_VAN" type="dist_VAN" route="ruta_E3" begin="0" end="3600" number="34" departLane="best" departPos="last"/>
+    <flow id="E3_MOT" type="dist_MOT" route="ruta_E3" begin="0" end="3600" number="26" departLane="best" departPos="last"/>
+    <flow id="E3_PIC" type="dist_PIC" route="ruta_E3" begin="0" end="3600" number="22" departLane="best" departPos="last"/>
+    <flow id="E3_CAM" type="dist_CAM" route="ruta_E3" begin="0" end="3600" number="12" departLane="best" departPos="last"/>
+
+    <!-- OUT-L: Eje 4 (Extremo Izquierdo) -->
+    <flow id="E4_AUT" type="dist_AUT" route="ruta_E4" begin="0" end="3600" number="108" departLane="best" departPos="last"/>
+    <flow id="E4_TAX" type="dist_TAX" route="ruta_E4" begin="0" end="3600" number="174" departLane="best" departPos="last"/>
+    <flow id="E4_MIN" type="dist_MIN" route="ruta_E4" begin="0" end="3600" number="217" departLane="best" departPos="last">
+        <stop lane="E4B_1" startPos="80.00" endPos="100.00" duration="15.00" probability="0.85"/>
+    </flow>
+    <flow id="E4_VAN" type="dist_VAN" route="ruta_E4" begin="0" end="3600" number="8" departLane="best" departPos="last"/>
+    <flow id="E4_MOT" type="dist_MOT" route="ruta_E4" begin="0" end="3600" number="6" departLane="best" departPos="last"/>
+    <flow id="E4_PIC" type="dist_PIC" route="ruta_E4" begin="0" end="3600" number="5" departLane="best" departPos="last"/>
+    <flow id="E4_CAM" type="dist_CAM" route="ruta_E4" begin="0" end="3600" number="3" departLane="best" departPos="last"/>
+
+</routes>

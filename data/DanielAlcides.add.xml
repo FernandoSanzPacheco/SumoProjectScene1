@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+
+    <!-- ================================================================= -->
+    <!-- ZONA SEMAFÓRICA 1 (Al frente del Hospital)        -->
+    <!-- ================================================================= -->
+
+    <tlLogic id="J1D" type="static" programID="0" offset="0">
+        <phase duration="36" state="GGG"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="24" state="rrr"/>
+    </tlLogic>
+
+    <tlLogic id="J2B" type="static" programID="0" offset="0">
+        <phase duration="36" state="GGG"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="24" state="rrr"/>
+    </tlLogic>
+
+    <tlLogic id="J3B" type="static" programID="0" offset="0">
+        <phase duration="36" state="GGG"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="24" state="rrr"/>
+    </tlLogic>
+
+    <tlLogic id="J4B" type="static" programID="0" offset="0">
+        <phase duration="36" state="GGG"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="24" state="rrr"/>
+    </tlLogic>
+
+    <!-- ================================================================= -->
+    <!-- ZONA SEMAFÓRICA 2 (Al frente de UNSA)      -->
+    <!-- ================================================================= -->
+
+    <tlLogic id="J1E" type="static" programID="0" offset="0">
+        <phase duration="36" state="GGG"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="24" state="rrr"/>
+    </tlLogic>
+
+    <tlLogic id="J2C" type="static" programID="0" offset="0">
+        <phase duration="36" state="GGG"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="24" state="rrr"/>
+    </tlLogic>
+
+    <tlLogic id="J3C" type="static" programID="0" offset="0">
+        <phase duration="36" state="GGG"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="24" state="rrr"/>
+    </tlLogic>
+
+    <tlLogic id="J4C" type="static" programID="0" offset="0">
+        <phase duration="36" state="GGG"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="24" state="rrr"/>
+    </tlLogic>
+    
+    <!-- (Aquí puedes continuar agregando J2B, J2C, J2D...) -->
+
+    <!-- ================================================================= -->
+    <!-- PARADEROS INFORMALES (Bus Stops)                                  -->
+    <!-- ================================================================= -->
+    
+    <!-- Paradero de ida (Eje 1)
+    <busStop id="paradero_ida" lane="E1D_1" startPos="70.00" endPos="90.00"/>
+    
+    <!-- Paradero de vuelta (Eje 4) -->
+    <busStop id="paradero_vuelta" lane="E4B_1" startPos="80.00" endPos="100.00"/> -->
+
+</additional>
